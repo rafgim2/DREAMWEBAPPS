@@ -2,6 +2,7 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Piano Dreams Web Apps: aplicaciones de piano y MIDI</title>
 <link rel="canonical" href="https://rafgim2.github.io/DREAMWEBAPPS/">
 <meta name="description" content="Explora las herramientas musicales de Rafael Gimeno para tocar archivos MIDI, practicar piano y experimentar con sonido y luz.">
@@ -43,13 +44,12 @@
       position: relative;
     }
 
-    /* Contenedor de selector de idioma en la esquina superior derecha, bajado para no superponerse */
     .lang-switcher {
-      position: absolute;
-      top: 60px; /* Ajustado para bajar las banderas */
-      right: 10px;
       display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
       gap: 8px;
+      margin-bottom: 16px;
     }
 
     .lang-switcher button {
@@ -57,7 +57,9 @@
       border: 1px solid #ccc;
       border-radius: 4px;
       font-size: 0.9em;
-      padding: 4px 6px;
+      padding: 8px 10px;
+      min-height: 36px;
+      color: #222;
       cursor: pointer;
       display: flex;
       align-items: center;
@@ -84,16 +86,15 @@
       object-fit: cover;
     }
 
-    /* Clases para mostrar/ocultar según el idioma */
-    .lang-es .lang-en {
+    body:not(.lang-es) .lang-es,
+    body:not(.lang-en) .lang-en,
+    body:not(.lang-fr) .lang-fr {
       display: none !important;
     }
-    .lang-en .lang-es {
-      display: none !important;
-    }
-    .lang-es .lang-es,
-    .lang-en .lang-en {
-      display: block;
+
+    @media (max-width: 520px) {
+      .container { margin: 12px; padding: 14px; }
+      header h1 { font-size: 1.65em; }
     }
 
     header h1,
@@ -156,27 +157,32 @@
 <body class="lang-es">
   <div class="container">
     <header>
-      <!-- Selector de idioma con banderitas y etiquetas CAS/ENG -->
-      <div class="lang-switcher">
-        <button id="btn-es" class="active" onclick="switchLanguage('es')">
-          <img src="https://upload.wikimedia.org/wikipedia/en/9/9a/Flag_of_Spain.svg" alt="ES" />
-          <span>CAS</span>
+      <!-- Selector de idioma -->
+      <div class="lang-switcher" role="group" aria-label="Idioma">
+        <button id="btn-es" type="button" lang="es" aria-pressed="true" class="active" onclick="switchLanguage('es')">
+          <img src="https://upload.wikimedia.org/wikipedia/en/9/9a/Flag_of_Spain.svg" alt="" />
+          <span>Español</span>
         </button>
-        <button id="btn-en" onclick="switchLanguage('en')">
-          <img src="https://upload.wikimedia.org/wikipedia/en/a/ae/Flag_of_the_United_Kingdom.svg" alt="GB" />
-          <span>ENG</span>
+        <button id="btn-en" type="button" lang="en" aria-pressed="false" onclick="switchLanguage('en')">
+          <img src="https://upload.wikimedia.org/wikipedia/en/a/ae/Flag_of_the_United_Kingdom.svg" alt="" />
+          <span>English</span>
+        </button>
+        <button id="btn-fr" type="button" lang="fr" aria-pressed="false" onclick="switchLanguage('fr')">
+          <span>Français</span>
         </button>
       </div>
 
-      <!-- Títulos bilingües -->
+      <!-- Títulos del catálogo -->
       <h1>
         <span class="lang-es">- PIANO DREAMS WEB APPS -</span>
         <span class="lang-en">- PIANO DREAMS WEB APPS -</span>
+        <span class="lang-fr">- PIANO DREAMS WEB APPS -</span>
       </h1>
       <h2>
         <a href="https://www.youtube.com/@rafgim" target="_blank">
           <span class="lang-es">© By Rafael Gimeno</span>
           <span class="lang-en">© By Rafael Gimeno</span>
+          <span class="lang-fr">© Rafael Gimeno</span>
         </a>
       </h2>
     </header>
@@ -185,7 +191,7 @@
     <section class="app">
       <h2>
         <span class="lang-es">Dream it 1.0</span>
-        <span class="lang-en">Dream it 1.0</span>
+        <span class="lang-en">Dream it 1.0</span>        <span class="lang-fr">Dream it 1.0</span>
       </h2>
       <p>
         <span class="lang-es">
@@ -198,11 +204,11 @@
           DREAM it 1.0 lets you load MIDI files and, as you press the piano
           keys, the song plays note by note following your rhythm and dynamics,
           giving the feeling of playing the piano flawlessly (Android/PC).
-        </span>
+        </span>        <span class="lang-fr">Chargez un fichier MIDI puis jouez-le note par note en appuyant sur les touches du piano. Le morceau suit votre rythme et vos nuances, comme si vous le jouiez sans fausse note (Android et PC).</span>
       </p>
       <a href="https://rafgim.github.io/" target="_blank">
         <span class="lang-es">Abrir Dream it 1.0</span>
-        <span class="lang-en">Open Dream it 1.0</span>
+        <span class="lang-en">Open Dream it 1.0</span>        <span class="lang-fr">Ouvrir Dream it 1.0</span>
       </a>
     </section>
 
@@ -210,7 +216,7 @@
     <section class="app">
       <h2>
         <span class="lang-es">Dream it 2.0</span>
-        <span class="lang-en">Dream it 2.0</span>
+        <span class="lang-en">Dream it 2.0</span>        <span class="lang-fr">Dream it 2.0</span>
       </h2>
       <p>
         <span class="lang-es">
@@ -224,11 +230,11 @@
           (.xml, .musicxml, .mxl), correcting any errors in real time, logging
           your hits and misses, and preserving your original dynamics
           (Android/PC).
-        </span>
+        </span>        <span class="lang-fr">Jouez en suivant la partition (.xml, .musicxml ou .mxl). Dream it 2.0 corrige les erreurs en temps réel, enregistre les notes réussies ou manquées et conserve vos nuances (Android et PC).</span>
       </p>
       <a href="https://rafgim2.github.io/" target="_blank">
         <span class="lang-es">Abrir Dream it 2.0</span>
-        <span class="lang-en">Open Dream it 2.0</span>
+        <span class="lang-en">Open Dream it 2.0</span>        <span class="lang-fr">Ouvrir Dream it 2.0</span>
       </a>
     </section>
 
@@ -236,7 +242,7 @@
     <section class="app">
       <h2>
         <span class="lang-es">DreamSync</span>
-        <span class="lang-en">DreamSync</span>
+        <span class="lang-en">DreamSync</span>        <span class="lang-fr">DreamSync</span>
       </h2>
       <p>
         <span class="lang-es">
@@ -253,11 +259,11 @@
           milliseconds, displays graphical results, and saves a practice history
           across five study levels (110 ms elementary, 80 ms basic, 50 ms
           intermediate, 30 ms advanced, and 15 ms professional).
-        </span>
+        </span>        <span class="lang-fr">Mesurez la synchronisation de vos mains quand vous jouez des gammes, des arpèges ou des exercices de Hanon (PC et Android). DreamSync mesure les écarts en millisecondes, affiche les résultats sur des graphiques et conserve votre historique. Cinq niveaux : élémentaire (110 ms), débutant (80 ms), intermédiaire (50 ms), avancé (30 ms) et professionnel (15 ms).</span>
       </p>
       <a href="https://rafgim2.github.io/DreamSync/" target="_blank">
         <span class="lang-es">Abrir DreamSync</span>
-        <span class="lang-en">Open DreamSync</span>
+        <span class="lang-en">Open DreamSync</span>        <span class="lang-fr">Ouvrir DreamSync</span>
       </a>
     </section>
 
@@ -265,7 +271,7 @@
     <section class="app">
       <h2>
         <span class="lang-es">DreamTwist</span>
-        <span class="lang-en">DreamTwist</span>
+        <span class="lang-en">DreamTwist</span>        <span class="lang-fr">DreamTwist</span>
       </h2>
       <p>
         <span class="lang-es">
@@ -281,11 +287,11 @@
           browsers; on iOS, it requires the Web MIDI Browser app. Designed to
           practice without a conventional keyboard, converting gestures into
           sound.
-        </span>
+        </span>        <span class="lang-fr">Rejouez un fichier MIDI note par note sur votre téléphone grâce aux mouvements du poignet. L’application fonctionne directement sur Android avec un navigateur compatible ; sur iOS, elle nécessite Web MIDI Browser. Vos gestes deviennent des notes, sans clavier.</span>
       </p>
       <a href="https://rafgim2.github.io/DreamTwist/" target="_blank">
         <span class="lang-es">Abrir DreamTwist</span>
-        <span class="lang-en">Open DreamTwist</span>
+        <span class="lang-en">Open DreamTwist</span>        <span class="lang-fr">Ouvrir DreamTwist</span>
       </a>
     </section>
 
@@ -293,7 +299,7 @@
     <section class="app">
       <h2>
         <span class="lang-es">DreamTouch</span>
-        <span class="lang-en">DreamTouch</span>
+        <span class="lang-en">DreamTouch</span>        <span class="lang-fr">DreamTouch</span>
       </h2>
       <p>
         <span class="lang-es">
@@ -311,11 +317,11 @@
           The user “plays” in the air and the system translates gestures into
           music. In the mobile HTML version, you tap directly on the screen
           (Android/PC/Quest 3).
-        </span>
+        </span>        <span class="lang-fr">Jouez un fichier MIDI note par note en touchant des panneaux virtuels superposés à l’image de la caméra. L’application est compatible avec les environnements de réalité augmentée comme Meta Quest 3 et les navigateurs WebXR sur Android et PC. Dans la version HTML mobile, vous jouez directement sur l’écran (Android, PC et Quest 3).</span>
       </p>
       <a href="https://rafgim2.github.io/DreamTouch/" target="_blank">
         <span class="lang-es">Abrir DreamTouch</span>
-        <span class="lang-en">Open DreamTouch</span>
+        <span class="lang-en">Open DreamTouch</span>        <span class="lang-fr">Ouvrir DreamTouch</span>
       </a>
     </section>
 
@@ -323,7 +329,7 @@
     <section class="app">
       <h2>
         <span class="lang-es">DreamKeyboard</span>
-        <span class="lang-en">DreamKeyboard</span>
+        <span class="lang-en">DreamKeyboard</span>        <span class="lang-fr">DreamKeyboard</span>
       </h2>
       <p>
         <span class="lang-es">
@@ -340,11 +346,11 @@
           note in the MIDI file. The velocity depends on which row you press.
           No extra hardware is required beyond a Web MIDI–enabled browser on a
           PC/laptop. Ideal for exploring pieces without a physical keyboard.
-        </span>
+        </span>        <span class="lang-fr">Il suffit d’un clavier QWERTY pour jouer un fichier MIDI note par note. Chaque pression déclenche la note suivante, et la rangée de la touche détermine son intensité. Aucun matériel supplémentaire n’est nécessaire : un navigateur compatible Web MIDI sur PC suffit.</span>
       </p>
       <a href="https://rafgim2.github.io/DreamKeyboard/" target="_blank">
         <span class="lang-es">Abrir DreamKeyboard</span>
-        <span class="lang-en">Open DreamKeyboard</span>
+        <span class="lang-en">Open DreamKeyboard</span>        <span class="lang-fr">Ouvrir DreamKeyboard</span>
       </a>
     </section>
 
@@ -354,7 +360,7 @@
     <section class="app">
       <h2>
         <span class="lang-es">Dreamcolor Hue</span>
-        <span class="lang-en">Dreamcolor Hue</span>
+        <span class="lang-en">Dreamcolor Hue</span>        <span class="lang-fr">Dreamcolor Hue</span>
       </h2>
       <p>
         <span class="lang-es">
@@ -370,14 +376,14 @@
           the note or pedal use. It requires a Hue Bridge and Hue bulbs, plus a
           Web MIDI–enabled browser on PC and a MIDI keyboard. It adds a visual
           component to playing, enriching the sensory experience.
-        </span>
+        </span>        <span class="lang-fr">Reliez votre piano ou clavier MIDI à des lampes Philips Hue. En jouant, les notes et la pédale font changer la couleur de la lumière. Il vous faut un pont et des ampoules Hue, un clavier MIDI et un navigateur compatible Web MIDI sur PC.</span>
       </p>
       <a
         href="https://drive.google.com/file/d/15z3-8u28tEJziBYNPLsD_mvcHGL4Z4nI/view"
         target="_blank"
       >
         <span class="lang-es">Descargar Dreamcolor Hue</span>
-        <span class="lang-en">Download Dreamcolor Hue</span>
+        <span class="lang-en">Download Dreamcolor Hue</span>        <span class="lang-fr">Télécharger Dreamcolor Hue</span>
       </a>
     </section>
 
@@ -385,7 +391,7 @@
     <section class="app">
       <h2>
         <span class="lang-es">DreamEcho</span>
-        <span class="lang-en">DreamEcho</span>
+        <span class="lang-en">DreamEcho</span>        <span class="lang-fr">DreamEcho</span>
       </h2>
       <p>
         <span class="lang-es">
@@ -406,11 +412,11 @@
           plays and the student listens on their own piano with full expression
           intact, or the pianist streams from the concert hall to all connected
           pianos as if playing in thousands of homes simultaneously.
-        </span>
+        </span>        <span class="lang-fr">DreamEcho réunit deux applications : une pour le pianiste et une pour les auditeurs. Les données MIDI sont transmises en temps réel pour que chaque instrument connecté reproduise le jeu et ses nuances. Un professeur peut ainsi jouer à distance sur le piano de son élève, et un concert peut résonner dans plusieurs foyers en même temps.</span>
       </p>
       <a href="https://rafgim2.github.io/DREAMECHOlistener/" target="_blank">
         <span class="lang-es">Abrir DreamEcho</span>
-        <span class="lang-en">Open DreamEcho</span>
+        <span class="lang-en">Open DreamEcho</span>        <span class="lang-fr">Ouvrir DreamEcho</span>
       </a>
     </section>
 
@@ -418,7 +424,7 @@
     <section class="app">
       <h2>
         <span class="lang-es">DreamDynamics</span>
-        <span class="lang-en">DreamDynamics</span>
+        <span class="lang-en">DreamDynamics</span>        <span class="lang-fr">DreamDynamics</span>
       </h2>
       <p>
         <span class="lang-es">
@@ -439,11 +445,11 @@
           range, you’ll see an alert and a “miss” will be logged so you can
           review your accuracy. Ideal for pianists who want to improve their
           dynamic precision and train both ears and fingers for sound control.
-        </span>
+        </span>        <span class="lang-fr">Travaillez vos nuances au piano. Branchez votre clavier et choisissez une nuance cible (pp, p, mp, mf, f ou ff). Une barre colorée indique en temps réel la force de frappe. Si vous sortez de la plage choisie, l’application vous avertit et enregistre l’écart pour vous aider à affiner votre toucher.</span>
       </p>
       <a href="https://rafgim2.github.io/DreamDynamics/" target="_blank">
         <span class="lang-es">Abrir DreamDynamics</span>
-        <span class="lang-en">Open DreamDynamics</span>
+        <span class="lang-en">Open DreamDynamics</span>        <span class="lang-fr">Ouvrir DreamDynamics</span>
       </a>
     </section>
 
@@ -451,7 +457,7 @@
     <section class="app">
       <h2>
         <span class="lang-es">DreamPitch</span>
-        <span class="lang-en">DreamPitch</span>
+        <span class="lang-en">DreamPitch</span>        <span class="lang-fr">DreamPitch</span>
       </h2>
       <p>
         <span class="lang-es">
@@ -468,11 +474,11 @@
           recorded, and the final score is calculated as: 100 – (number of
           errors) – (average time in seconds). Then your score is submitted
           alongside others in an online leaderboard.
-        </span>
+        </span>        <span class="lang-fr">Exercez votre oreille en identifiant dix notes de piano tirées au hasard. L’application enregistre vos erreurs et votre temps de réponse. Le score correspond à 100 moins le nombre d’erreurs et le temps moyen en secondes. Il apparaît ensuite dans le classement en ligne.</span>
       </p>
       <a href="https://rafgim2.github.io/DreamPitch/" target="_blank">
         <span class="lang-es">Abrir DreamPitch</span>
-        <span class="lang-en">Open DreamPitch</span>
+        <span class="lang-en">Open DreamPitch</span>        <span class="lang-fr">Ouvrir DreamPitch</span>
       </a>
     </section>
 
@@ -480,7 +486,7 @@
     <section class="app">
       <h2>
         <span class="lang-es">DreamJazz</span>
-        <span class="lang-en">DreamJazz</span>
+        <span class="lang-en">DreamJazz</span>        <span class="lang-fr">DreamJazz</span>
       </h2>
       <p>
         <span class="lang-es">
@@ -502,18 +508,18 @@
           mistakes and facilitating improvisation. Ideal for learning harmony
           and exploring different sounds (major, minor, pentatonic, blues,
           altered, etc.).
-        </span>
+        </span>        <span class="lang-fr">Transformez votre clavier MIDI en clavier diatonique adapté à l’accord ou à la gamme de votre choix. Sélectionnez une tonique et un mode : les touches blanches jouent alors uniquement les notes correspondantes. Vous pouvez ainsi improviser et explorer les sonorités majeures, mineures, pentatoniques, blues ou altérées.</span>
       </p>
       <a href="https://rafgim2.github.io/DreamJazz/" target="_blank">
         <span class="lang-es">Abrir DreamJazz</span>
-        <span class="lang-en">Open DreamJazz</span>
+        <span class="lang-en">Open DreamJazz</span>        <span class="lang-fr">Ouvrir DreamJazz</span>
       </a>
     </section>
  <!-- DreamShadows -->
     <section class="app">
       <h2>
         <span class="lang-es">DreamShadows</span>
-        <span class="lang-en">DreamShadows</span>
+        <span class="lang-en">DreamShadows</span>        <span class="lang-fr">DreamShadows</span>
       </h2>
       <p>
         <span class="lang-es">
@@ -523,40 +529,56 @@
         <span class="lang-en">
           DreamShadows duplicates piano notes using a selectable interval with adjustable delay and volume.
           It’s designed to explore intervals, textures, and harmonic patterns.
-        </span>
+        </span>        <span class="lang-fr">Doublez les notes du piano à l’intervalle de votre choix, avec un délai et un volume réglables. Explorez les intervalles, les textures et les motifs harmoniques.</span>
       </p>
       <a href="https://rafgim2.github.io/DreamShadows/" target="_blank">
         <span class="lang-es">Abrir DreamShadows</span>
-        <span class="lang-en">Open DreamShadows</span>
+        <span class="lang-en">Open DreamShadows</span>        <span class="lang-fr">Ouvrir DreamShadows</span>
       </a>
     </section>
   </div>
 
   <script>
-    function switchLanguage(lang) {
-      const body = document.body;
-      const btnEs = document.getElementById("btn-es");
-      const btnEn = document.getElementById("btn-en");
+    const languageLabels = { es: "Idioma", en: "Language", fr: "Langue" };
+    const storageKey = "piano-dreams-web-apps-language";
+    const isLanguage = (lang) => Object.hasOwn(languageLabels, lang);
 
-      if (lang === "es") {
-        body.classList.add("lang-es");
-        body.classList.remove("lang-en");
-        btnEs.classList.add("active");
-        btnEn.classList.remove("active");
-        document.documentElement.lang = "es";
-      } else {
-        body.classList.add("lang-en");
-        body.classList.remove("lang-es");
-        btnEn.classList.add("active");
-        btnEs.classList.remove("active");
-        document.documentElement.lang = "en";
+    function switchLanguage(lang, remember = true) {
+      if (!isLanguage(lang)) lang = "es";
+      for (const code of Object.keys(languageLabels)) {
+        const active = code === lang;
+        document.body.classList.toggle("lang-" + code, active);
+        const button = document.getElementById("btn-" + code);
+        button.classList.toggle("active", active);
+        button.setAttribute("aria-pressed", String(active));
+      }
+      document.documentElement.lang = lang;
+      document.querySelector(".lang-switcher").setAttribute("aria-label", languageLabels[lang]);
+      document.title = {
+        es: "Piano Dreams Web Apps: aplicaciones de piano y MIDI",
+        en: "Piano Dreams Web Apps: piano and MIDI apps",
+        fr: "Piano Dreams Web Apps : applications de piano et MIDI"
+      }[lang];
+      if (remember) {
+        try { localStorage.setItem(storageKey, lang); } catch {}
+        const url = new URL(window.location.href);
+        if (url.searchParams.has("lang")) {
+          url.searchParams.set("lang", lang);
+          try { history.replaceState(null, "", url); } catch {}
+        }
       }
     }
 
-    // Iniciar siempre en español
-    document.addEventListener("DOMContentLoaded", function () {
-      switchLanguage("es");
-    });
+    const requestedLanguage = new URLSearchParams(window.location.search).get("lang");
+    let storedLanguage;
+    try { storedLanguage = localStorage.getItem(storageKey); } catch {}
+    const browserLanguage = (navigator.language || "").toLowerCase().split("-")[0];
+    switchLanguage(
+      isLanguage(requestedLanguage) ? requestedLanguage :
+      isLanguage(storedLanguage) ? storedLanguage :
+      browserLanguage === "fr" ? "fr" : "es",
+      false
+    );
   </script>
 </body>
 </html>
