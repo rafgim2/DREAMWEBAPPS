@@ -41,6 +41,7 @@
   section.app a{align-self:flex-start;display:inline-flex;align-items:center;gap:10px;padding:9px 14px;min-height:42px;border-radius:99px;background:var(--gold);color:#152023;font-weight:700;font-size:13px;transition:background .2s,box-shadow .2s}
   section.app a:after{content:"\2197\FE0E";font-size:15px;font-family:Georgia,serif}
   section.app a:hover{background:var(--fg);box-shadow:0 4px 16px #d8b98b28}
+  .echo-actions{width:100%;display:flex;flex-wrap:wrap;gap:8px;align-items:flex-start}.echo-actions>a{min-height:42px;font-size:12px;padding:8px 12px}.echo-actions .echo-alt,.echo-legacy .echo-alt{background:transparent;color:var(--gold);border:1px solid var(--line);font-size:12px}.echo-actions .echo-alt:hover,.echo-legacy .echo-alt:hover{background:#d8b98b12;color:var(--fg)}.echo-legacy{margin-top:12px;width:100%;border-top:1px solid var(--line);padding-top:10px;font-size:12px;color:var(--muted)}.echo-legacy summary{cursor:pointer;color:var(--gold)}.echo-legacy p{margin:8px 0;font-size:12px;line-height:1.45}
   footer{grid-column:1/-1;color:var(--muted);border-top:1px solid var(--line);padding:16px 0 0;text-align:center;font-size:12px}
   footer a{color:var(--gold)}
   @media(max-width:930px){.container{grid-template-columns:repeat(2,minmax(0,1fr));padding:26px 26px 35px}}
@@ -278,30 +279,19 @@
         <span class="lang-en">DreamEcho</span>        <span class="lang-fr">DreamEcho</span>
       </h2>
       <p>
-        <span class="lang-es">
-          DreamEcho consiste en dos web apps: una para el pianista transmisor y
-          otra para oyentes receptores. Transmite en tiempo real los mensajes
-          MIDI de la interpretación, de modo que cualquier instrumento conectado
-          reproduzca fielmente la interpretación. Permite “conciertos globales”
-          o clases a distancia: el profesor toca y el alumno escucha en su
-          propio piano con toda la expresividad intacta o el pianista transmite
-          desde la sala de conciertos a todos los pianos conectados, como si
-          estuviera tocando en miles de hogares al mismo tiempo.
-        </span>
-        <span class="lang-en">
-          DreamEcho consists of two web apps: one for the transmitting pianist
-          and another for the receiving listeners. It streams MIDI messages in
-          real time so that any connected instrument reproduces the performance
-          exactly. It enables “global concerts” or remote lessons: the teacher
-          plays and the student listens on their own piano with full expression
-          intact, or the pianist streams from the concert hall to all connected
-          pianos as if playing in thousands of homes simultaneously.
-        </span>        <span class="lang-fr">DreamEcho réunit deux applications : une pour le pianiste et une pour les auditeurs. Les données MIDI sont transmises en temps réel pour que chaque instrument connecté reproduise le jeu et ses nuances. Un professeur peut ainsi jouer à distance sur le piano de son élève, et un concert peut résonner dans plusieurs foyers en même temps.</span>
+        <span class="lang-es">Clases de piano a distancia con vídeo, audio y MIDI. El profesor crea una sala y el alumno se une con el mismo PIN; ambos seleccionan sus dispositivos MIDI para compartir la interpretación.</span>
+        <span class="lang-en">Remote piano lessons with video, audio and MIDI. The teacher creates a room and the pupil joins with the same PIN; both select their MIDI devices to share performances.</span>
+        <span class="lang-fr">Cours de piano à distance avec vidéo, audio et MIDI. Le professeur crée une salle et l’élève rejoint la même salle avec le PIN ; chacun sélectionne ses appareils MIDI pour partager les interprétations.</span>
       </p>
-      <a href="https://rafgim2.github.io/DREAMECHOlistener/" target="_blank">
-        <span class="lang-es">Abrir DreamEcho</span>
-        <span class="lang-en">Open DreamEcho</span>        <span class="lang-fr">Ouvrir DreamEcho</span>
-      </a>
+      <div class="echo-actions">
+        <a href="https://rafgim2.github.io/DreamEchoVIDEO/" target="_blank" rel="noopener"><span class="lang-es">Profesor · Crear sala</span><span class="lang-en">Teacher · Create room</span><span class="lang-fr">Professeur · Créer une salle</span></a>
+        <a href="https://rafgim2.github.io/DreamEchoVIDEO2/" target="_blank" rel="noopener"><span class="lang-es">Alumno · Unirse</span><span class="lang-en">Pupil · Join</span><span class="lang-fr">Élève · Rejoindre</span></a>
+        <a class="echo-alt" href="https://rafgim2.github.io/DreamEchoroom/" target="_blank" rel="noopener"><span class="lang-es">Sala compartida</span><span class="lang-en">Shared room</span><span class="lang-fr">Salle partagée</span></a>
+      </div>
+      <details class="echo-legacy"><summary><span class="lang-es">Versión de conciertos antigua</span><span class="lang-en">Legacy concert mode</span><span class="lang-fr">Ancien mode concert</span></summary>
+        <p><span class="lang-es">Oyente de retransmisiones anteriores; no es el receptor de Profesor.</span><span class="lang-en">Listener for earlier broadcasts; does not pair with Teacher.</span><span class="lang-fr">Auditeur des anciennes retransmissions ; ne se connecte pas au mode Professeur.</span></p>
+        <a class="echo-alt" href="https://rafgim2.github.io/DREAMECHOlistener/" target="_blank" rel="noopener"><span class="lang-es">Oyente (antiguo)</span><span class="lang-en">Listener (legacy)</span><span class="lang-fr">Auditeur (ancien)</span></a>
+      </details>
     </section>
 
     <!-- DreamDynamics -->
