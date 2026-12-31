@@ -7,151 +7,45 @@
 <link rel="canonical" href="https://rafgim2.github.io/DREAMWEBAPPS/">
 <meta name="description" content="Explora las herramientas musicales de Rafael Gimeno para tocar archivos MIDI, practicar piano y experimentar con sonido y luz.">
   <style>
-    body {
-      margin: 0;
-      padding: 0;
-      font-family: Arial, sans-serif;
-      position: relative;
-    }
-
-    /* Fondo de piano semi-transparente usando la imagen proporcionada */
-    body::before {
-      content: "";
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background: url('https://raw.githubusercontent.com/rafgim2/DREAMWEBAPPS/main/banneryoutube.png')
-        center center / cover no-repeat;
-      opacity: 0.9;
-      z-index: -1;
-    }
-
-    .container {
-      max-width: 800px;
-      margin: 30px auto;
-      padding: 20px;
-      border: 5px solid #3498db;
-      border-radius: 10px;
-      background-color: rgba(255, 255, 255, 0.85);
-      position: relative;
-    }
-
-    header {
-      text-align: center;
-      margin-bottom: 30px;
-      position: relative;
-    }
-
-    .lang-switcher {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 8px;
-      margin-bottom: 16px;
-    }
-
-    .lang-switcher button {
-      background: none;
-      border: 1px solid #ccc;
-      border-radius: 4px;
-      font-size: 0.9em;
-      padding: 8px 10px;
-      min-height: 36px;
-      color: #222;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      opacity: 0.7;
-      transition: opacity 0.2s, border-color 0.2s, background-color 0.2s;
-    }
-
-    .lang-switcher button:hover {
-      opacity: 1;
-      border-color: #3498db;
-    }
-
-    .lang-switcher button.active {
-      opacity: 1;
-      border-color: #3498db;
-      background-color: rgba(52, 152, 219, 0.1);
-    }
-
-    /* Asegurar que las etiquetas img dentro de los botones tengan tamaño adecuado */
-    .lang-switcher img {
-      width: 20px;
-      height: 14px;
-      object-fit: cover;
-    }
-
-    body:not(.lang-es) .lang-es,
-    body:not(.lang-en) .lang-en,
-    body:not(.lang-fr) .lang-fr {
-      display: none !important;
-    }
-
-    @media (max-width: 520px) {
-      .container { margin: 12px; padding: 14px; }
-      header h1 { font-size: 1.65em; }
-    }
-
-    header h1,
-    header h2,
-    section.app h2,
-    section.app p,
-    section.app a {
-      margin: 0;
-    }
-
-    header h1 {
-      font-size: 2.5em;
-      color: #333;
-    }
-
-    header h2 {
-      margin-top: 10px;
-      font-size: 1em;
-    }
-
-    header h2 a {
-      text-decoration: none;
-      color: #3498db;
-    }
-
-    section.app {
-      text-align: center;
-      margin-bottom: 30px;
-    }
-
-    section.app h2 {
-      margin-bottom: 15px;
-      color: #3498db;
-      font-size: 2em;
-      font-weight: bold;
-    }
-
-    section.app p {
-      margin: 0 auto 15px auto;
-      line-height: 1.5;
-      color: #555;
-      max-width: 700px;
-    }
-
-    section.app a {
-      display: inline-block;
-      padding: 8px 16px;
-      text-decoration: none;
-      color: #fff;
-      background-color: #3498db;
-      border-radius: 5px;
-      font-size: 1em;
-    }
-
-    section.app a:hover {
-      background-color: #2980b9;
-    }
+  :root{color-scheme:dark;--bg:#10171c;--fg:#f2ece0;--muted:#c2c6c3;--gold:#d8b98b;--red:#b74e49;--panel:#1a2228;--line:#d8b98b38}
+  *{box-sizing:border-box}
+  html{background:var(--bg);color:var(--fg);scrollbar-color:#b69c73 var(--bg)}
+  body{margin:0;min-height:100vh;font:15px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:radial-gradient(ellipse at 92% 0%,#26323a 0,transparent 37%),radial-gradient(ellipse at 12% 65%,#a0413e13,transparent 43%),var(--bg)}
+  a,button{font:inherit}a:focus-visible,button:focus-visible{outline:2px solid #fff;outline-offset:4px}a{color:inherit;text-decoration:none}
+  .container{max-width:1260px;margin:auto;padding:36px 48px 45px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+  header{grid-column:1/-1;min-width:0;position:relative;padding:28px 30px 31px;border:1px solid var(--line);border-radius:8px 8px 42px 8px;isolation:isolate;overflow:hidden;background:linear-gradient(90deg,#10171c 8%,#10171cf5 39%,#151f26b0 75%,#10171c8c),url('banneryoutube.png') center 53%/cover no-repeat;box-shadow:0 12px 30px #0005}
+  header:after{content:"";position:absolute;inset:auto 0 0;height:2px;background:linear-gradient(90deg,var(--red),var(--gold),transparent 90%);pointer-events:none}
+  .lang-switcher{display:flex;justify-content:flex-end;align-items:center;gap:4px;flex-wrap:wrap;margin-bottom:26px}
+  .lang-switcher button{padding:7px 12px;min-height:38px;display:flex;align-items:center;gap:7px;border-radius:100px;border:1px solid var(--line);color:var(--muted);background:#10171cba;cursor:pointer;font-size:12px;transition:background .2s,color .2s}
+  .lang-switcher button.active{background:var(--gold);color:var(--bg);border-color:var(--gold);font-weight:650}
+  .lang-switcher button:hover{border-color:var(--gold);color:var(--fg)}
+  .lang-switcher button.active:hover{color:var(--bg)}
+  .lang-switcher img{width:20px;height:13px;border-radius:2px;object-fit:cover}
+  body:not(.lang-es) .lang-es,body:not(.lang-en) .lang-en,body:not(.lang-fr) .lang-fr{display:none!important}
+  .eyebrow{font-size:11px;letter-spacing:.18em;color:var(--gold);font-weight:650;text-transform:uppercase;margin:0 0 10px}
+  header h1{font:normal clamp(40px,6.1vw,76px)/.98 Georgia,serif;letter-spacing:-.06em;margin:0}
+  header h1 i{font-weight:normal;color:var(--gold);display:block;letter-spacing:-.04em}
+  header h2{color:var(--muted);font:500 13px/1.45 system-ui,sans-serif;letter-spacing:.07em;margin:18px 0 0}
+  header h2 a{color:var(--gold)}
+  header .intro{color:var(--muted);max-width:630px;margin:17px 0 0;font-size:clamp(14px,1.8vw,18px)}
+  .compat{grid-column:1/-1;display:flex;align-items:center;gap:13px;border-block:1px solid var(--line);padding:14px 0;margin:3px 0 5px;color:var(--muted);font-size:13px;line-height:1.55}
+  .compat strong{color:var(--gold)}.compat svg{flex:none;color:var(--gold);width:29px;height:29px}.compat a{color:var(--gold);text-decoration:underline;text-underline-offset:3px}
+  .section-label{grid-column:1/-1;display:flex;align-items:center;gap:14px;color:var(--gold);font-size:11px;font-weight:650;letter-spacing:.16em;text-transform:uppercase;margin:6px 0 0}
+  .section-label:after{content:"";height:1px;flex:1;background:var(--line)}
+  section.app{position:relative;display:flex;flex-direction:column;align-items:flex-start;min-width:0;padding:20px 20px 19px;border:1px solid var(--line);border-radius:8px 8px 24px 8px;background:linear-gradient(146deg,#223139aa 0%,#1a2228ad 46%,#10171c99 100%);box-shadow:0 3px 16px #0002;transition:border-color .22s,transform .22s;overflow:hidden}
+  section.app:hover{border-color:#d8b98b8c;transform:translateY(-2px)}
+  .app-mark{width:42px;height:42px;display:grid;place-items:center;border:1px solid var(--line);border-radius:7px;color:var(--gold);background:#d8b98b0a;margin-bottom:14px}
+  .app-mark svg{width:29px;height:29px;display:block;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+  section.app h2{font:normal 26px/1.12 Georgia,serif;letter-spacing:-.02em;color:var(--fg);margin:0 0 10px}
+  section.app p{font-size:13px;line-height:1.55;margin:0 0 18px;color:var(--muted);flex:1}
+  section.app a{align-self:flex-start;display:inline-flex;align-items:center;gap:10px;padding:9px 14px;min-height:42px;border-radius:99px;background:var(--gold);color:#152023;font-weight:700;font-size:13px;transition:background .2s,box-shadow .2s}
+  section.app a:after{content:"\2197\FE0E";font-size:15px;font-family:Georgia,serif}
+  section.app a:hover{background:var(--fg);box-shadow:0 4px 16px #d8b98b28}
+  footer{grid-column:1/-1;color:var(--muted);border-top:1px solid var(--line);padding:16px 0 0;text-align:center;font-size:12px}
+  footer a{color:var(--gold)}
+  @media(max-width:930px){.container{grid-template-columns:repeat(2,minmax(0,1fr));padding:26px 26px 35px}}
+  @media(max-width:600px){.container{grid-template-columns:1fr;padding:16px;gap:12px}header{padding:18px 20px 26px;border-radius:8px 8px 25px 8px}.lang-switcher{justify-content:flex-start;gap:5px;margin-bottom:24px}.lang-switcher button{padding:6px 9px;font-size:11px}.lang-switcher img{width:17px;height:11px}header h1{font-size:clamp(38px,11vw,57px)}header .intro{font-size:14px}.compat{align-items:flex-start;font-size:12px;gap:9px}.compat svg{width:23px;height:23px}section.app{padding:17px;gap:0}section.app h2{font-size:25px}section.app p{font-size:13px}.app-mark{width:37px;height:37px;margin-bottom:11px}}
+  @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}section.app:hover{transform:none}}
   </style>
 </head>
 <body class="lang-es">
@@ -160,11 +54,11 @@
       <!-- Selector de idioma -->
       <div class="lang-switcher" role="group" aria-label="Idioma">
         <button id="btn-es" type="button" lang="es" aria-pressed="true" class="active" onclick="switchLanguage('es')">
-          <img src="https://upload.wikimedia.org/wikipedia/en/9/9a/Flag_of_Spain.svg" alt="" />
+          <img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2230%22%20height%3D%2220%22%20viewBox%3D%220%200%2030%2020%22%3E%3Cpath%20fill%3D%22%23aa151b%22%20d%3D%22M0%200h30v20H0z%22%2F%3E%3Cpath%20fill%3D%22%23f1bf00%22%20d%3D%22M0%205h30v10H0z%22%2F%3E%3C%2Fsvg%3E" alt="" />
           <span>Español</span>
         </button>
         <button id="btn-en" type="button" lang="en" aria-pressed="false" onclick="switchLanguage('en')">
-          <img src="https://upload.wikimedia.org/wikipedia/en/a/ae/Flag_of_the_United_Kingdom.svg" alt="" />
+          <img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2230%22%20height%3D%2220%22%20viewBox%3D%220%200%2030%2020%22%3E%3Cpath%20fill%3D%22%23012169%22%20d%3D%22M0%200h30v20H0z%22%2F%3E%3Cpath%20stroke%3D%22%23fff%22%20stroke-width%3D%224%22%20d%3D%22m0%200%2030%2020m0-20L0%2020%22%2F%3E%3Cpath%20stroke%3D%22%23c8102e%22%20stroke-width%3D%221.7%22%20d%3D%22m0%200%2030%2020m0-20L0%2020%22%2F%3E%3Cpath%20stroke%3D%22%23fff%22%20stroke-width%3D%226%22%20d%3D%22M15%200v20M0%2010h30%22%2F%3E%3Cpath%20stroke%3D%22%23c8102e%22%20stroke-width%3D%223.5%22%20d%3D%22M15%200v20M0%2010h30%22%2F%3E%3C%2Fsvg%3E" alt="" />
           <span>English</span>
         </button>
         <button id="btn-fr" type="button" lang="fr" aria-pressed="false" onclick="switchLanguage('fr')">
@@ -173,11 +67,12 @@
         </button>
       </div>
 
+      <p class="eyebrow"><span class="lang-es">Laboratorio musical</span><span class="lang-en">Music lab</span><span class="lang-fr">Laboratoire musical</span></p>
       <!-- Títulos del catálogo -->
       <h1>
-        <span class="lang-es">- PIANO DREAMS WEB APPS -</span>
-        <span class="lang-en">- PIANO DREAMS WEB APPS -</span>
-        <span class="lang-fr">- PIANO DREAMS WEB APPS -</span>
+        <span class="lang-es">Piano Dreams <i>Web Apps</i></span>
+        <span class="lang-en">Piano Dreams <i>Web Apps</i></span>
+        <span class="lang-fr">Piano Dreams <i>Web Apps</i></span>
       </h1>
       <h2>
         <a href="https://www.youtube.com/@rafgim" target="_blank">
@@ -186,10 +81,13 @@
           <span class="lang-fr">© Rafael Gimeno</span>
         </a>
       </h2>
+      <p class="intro"><span class="lang-es">Una colección de aplicaciones para interpretar, explorar y aprender música de nuevas formas.</span><span class="lang-en">A collection of apps to perform, explore and learn music in new ways.</span><span class="lang-fr">Une collection d’applications pour interpréter, explorer et apprendre la musique autrement.</span></p>
     </header>
+    <aside class="compat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 4v16m5-16v16m5-16v16M7 4v8m5-8v8m5-8v8"/></svg><div><span class="lang-es"><strong>Conexión MIDI:</strong> las aplicaciones compatibles funcionan en Android, iPhone y iPad (iOS/iPadOS mediante <a href="https://apps.apple.com/es/app/midiweb-browser/id6757226617" target="_blank" rel="noopener">MIDIWeb</a>). Bluetooth MIDI o USB con adaptador original de Apple si es necesario.</span><span class="lang-en"><strong>MIDI connection:</strong> compatible apps support Android, iPhone and iPad (iOS/iPadOS via <a href="https://apps.apple.com/es/app/midiweb-browser/id6757226617" target="_blank" rel="noopener">MIDIWeb</a>). Bluetooth MIDI or USB with a genuine Apple adapter if needed.</span><span class="lang-fr"><strong>Connexion MIDI :</strong> les applications compatibles fonctionnent sur Android, iPhone et iPad (iOS/iPadOS via <a href="https://apps.apple.com/es/app/midiweb-browser/id6757226617" target="_blank" rel="noopener">MIDIWeb</a>). MIDI Bluetooth ou USB avec adaptateur Apple d’origine si nécessaire.</span></div></aside>
+    <p class="section-label"><span class="lang-es">Aplicaciones musicales</span><span class="lang-en">Music applications</span><span class="lang-fr">Applications musicales</span></p>
 
     <!-- Dream it 1.0 -->
-    <section class="app">
+    <section class="app"><div class="app-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 5h18v14H3zM7 5v14m5-14v14m5-14v14M7 5v8m5-8v8m5-8v8"/></svg></div>
       <h2>
         <span class="lang-es">Dream it 1.0</span>
         <span class="lang-en">Dream it 1.0</span>        <span class="lang-fr">Dream it 1.0</span>
@@ -199,13 +97,13 @@
           DREAM it 1.0 permite cargar archivos MIDI y al tocar las teclas del
           piano la canción se reproduce nota a nota siguiendo el ritmo e
           intensidad del usuario, dando la sensación de estar tocando el piano
-          sin errores (Android/PC).
+          sin errores.
         </span>
         <span class="lang-en">
           DREAM it 1.0 lets you load MIDI files and, as you press the piano
           keys, the song plays note by note following your rhythm and dynamics,
-          giving the feeling of playing the piano flawlessly (Android/PC).
-        </span>        <span class="lang-fr">Chargez un fichier MIDI puis jouez-le note par note en appuyant sur les touches du piano. Le morceau suit votre rythme et vos nuances, comme si vous le jouiez sans fausse note (Android et PC).</span>
+          giving the feeling of playing the piano flawlessly.
+        </span>        <span class="lang-fr">Chargez un fichier MIDI puis jouez-le note par note en appuyant sur les touches du piano. Le morceau suit votre rythme et vos nuances, comme si vous le jouiez sans fausse note.</span>
       </p>
       <a href="https://rafgim.github.io/" target="_blank">
         <span class="lang-es">Abrir Dream it 1.0</span>
@@ -214,7 +112,7 @@
     </section>
 
     <!-- Dream it 2.0 -->
-    <section class="app">
+    <section class="app"><div class="app-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h6"/><path d="M15 7v7m0 0c-3-1-4 3-1 3 2 0 1-3 1-3Z"/></svg></div>
       <h2>
         <span class="lang-es">Dream it 2.0</span>
         <span class="lang-en">Dream it 2.0</span>        <span class="lang-fr">Dream it 2.0</span>
@@ -223,15 +121,13 @@
         <span class="lang-es">
           DREAM it 2.0 permite tocar sin fallos y seguir la partitura (.xml,
           .musicxml, .mxl) corrigiendo en tiempo real cualquier error,
-          registrando tus aciertos y fallos y manteniendo tu dinámica original
-          (Android/PC).
+          registrando tus aciertos y fallos y manteniendo tu dinámica original.
         </span>
         <span class="lang-en">
           DREAM it 2.0 lets you play without mistakes and follow sheet music
           (.xml, .musicxml, .mxl), correcting any errors in real time, logging
-          your hits and misses, and preserving your original dynamics
-          (Android/PC).
-        </span>        <span class="lang-fr">Jouez en suivant la partition (.xml, .musicxml ou .mxl). Dream it 2.0 corrige les erreurs en temps réel, enregistre les notes réussies ou manquées et conserve vos nuances (Android et PC).</span>
+          your hits and misses, and preserving your original dynamics.
+        </span>        <span class="lang-fr">Jouez en suivant la partition (.xml, .musicxml ou .mxl). Dream it 2.0 corrige les erreurs en temps réel, enregistre les notes réussies ou manquées et conserve vos nuances.</span>
       </p>
       <a href="https://rafgim2.github.io/dreamit.html" target="_blank">
         <span class="lang-es">Abrir Dream it 2.0</span>
@@ -240,7 +136,7 @@
     </section>
 
     <!-- DreamSync -->
-    <section class="app">
+    <section class="app"><div class="app-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l4 2M8 2h8M12 2v2"/></svg></div>
       <h2>
         <span class="lang-es">DreamSync</span>
         <span class="lang-en">DreamSync</span>        <span class="lang-fr">DreamSync</span>
@@ -248,7 +144,7 @@
       <p>
         <span class="lang-es">
           DreamSync mide la simultaneidad de las manos al tocar escalas,
-          arpegios y ejercicios de Hanon en PC/Android. Registra
+          arpegios y ejercicios de Hanon con un teclado MIDI. Registra
           desincronizaciones en milisegundos, muestra gráficos con resultados
           y guarda un historial de prácticas en cinco niveles de estudio (110
           ms elemental, 80 ms básico, 50 ms intermedio, 30 ms avanzado y 15 ms
@@ -256,11 +152,11 @@
         </span>
         <span class="lang-en">
           DreamSync measures hand synchronization when playing scales, arpeggios,
-          and Hanon exercises on PC/Android. It logs desynchronizations in
+          and Hanon exercises with a MIDI keyboard. It logs desynchronizations in
           milliseconds, displays graphical results, and saves a practice history
           across five study levels (110 ms elementary, 80 ms basic, 50 ms
           intermediate, 30 ms advanced, and 15 ms professional).
-        </span>        <span class="lang-fr">Mesurez la synchronisation de vos mains quand vous jouez des gammes, des arpèges ou des exercices de Hanon (PC et Android). DreamSync mesure les écarts en millisecondes, affiche les résultats sur des graphiques et conserve votre historique. Cinq niveaux : élémentaire (110 ms), débutant (80 ms), intermédiaire (50 ms), avancé (30 ms) et professionnel (15 ms).</span>
+        </span>        <span class="lang-fr">Mesurez la synchronisation de vos mains quand vous jouez des gammes, des arpèges ou des exercices de Hanon. DreamSync mesure les écarts en millisecondes, affiche les résultats sur des graphiques et conserve votre historique. Cinq niveaux : élémentaire (110 ms), débutant (80 ms), intermédiaire (50 ms), avancé (30 ms) et professionnel (15 ms).</span>
       </p>
       <a href="https://rafgim2.github.io/DreamSync/" target="_blank">
         <span class="lang-es">Abrir DreamSync</span>
@@ -269,7 +165,7 @@
     </section>
 
     <!-- DreamTwist -->
-    <section class="app">
+    <section class="app"><div class="app-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 6a9 9 0 1 0 1 9M20 2v5h-5"/><path d="M11 7v10m0-4c-4-1-5 4-2 5s2-3 2-3"/></svg></div>
       <h2>
         <span class="lang-es">DreamTwist</span>
         <span class="lang-en">DreamTwist</span>        <span class="lang-fr">DreamTwist</span>
@@ -297,7 +193,7 @@
     </section>
 
     <!-- DreamTouch -->
-    <section class="app">
+    <section class="app"><div class="app-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 16v-4a2 2 0 0 1 4 0v-7a2 2 0 0 1 4 0v8l1-2a2 2 0 0 1 3 1l2 3c1 4-2 6-5 6H9z"/></svg></div>
       <h2>
         <span class="lang-es">DreamTouch</span>
         <span class="lang-en">DreamTouch</span>        <span class="lang-fr">DreamTouch</span>
@@ -314,7 +210,7 @@
     </section>
 
     <!-- DreamKeyboard -->
-    <section class="app">
+    <section class="app"><div class="app-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M5 9h2m2 0h2m2 0h2m2 0h2M5 13h2m2 0h2m2 0h2m2 0h2M8 16h8"/></svg></div>
       <h2>
         <span class="lang-es">DreamKeyboard</span>
         <span class="lang-en">DreamKeyboard</span>        <span class="lang-fr">DreamKeyboard</span>
@@ -345,7 +241,7 @@
    
 
     <!-- Dreamcolor Hue -->
-    <section class="app">
+    <section class="app"><div class="app-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 16c0-3-3-4-3-8a7 7 0 0 1 14 0c0 4-3 5-3 8M9 19h6m-5 3h4"/><path d="M12 1V0M2 5l2 1m16 0 2-1"/></svg></div>
       <h2>
         <span class="lang-es">Dreamcolor Hue</span>
         <span class="lang-en">Dreamcolor Hue</span>        <span class="lang-fr">Dreamcolor Hue</span>
@@ -376,7 +272,7 @@
     </section>
 
     <!-- DreamEcho -->
-    <section class="app">
+    <section class="app"><div class="app-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 9c5-5 8-5 12 0l6-3v12l-6-3c-4 5-7 5-12 0zM8 9v6M12 10v4"/></svg></div>
       <h2>
         <span class="lang-es">DreamEcho</span>
         <span class="lang-en">DreamEcho</span>        <span class="lang-fr">DreamEcho</span>
@@ -409,7 +305,7 @@
     </section>
 
     <!-- DreamDynamics -->
-    <section class="app">
+    <section class="app"><div class="app-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 18h18M5 16v-4m4 4V8m4 8V5m4 11V3m4 13V1"/></svg></div>
       <h2>
         <span class="lang-es">DreamDynamics</span>
         <span class="lang-en">DreamDynamics</span>        <span class="lang-fr">DreamDynamics</span>
@@ -442,7 +338,7 @@
     </section>
 
     <!-- DreamPitch -->
-    <section class="app">
+    <section class="app"><div class="app-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M17 7c0-6-11-7-11 0 0 3 3 4 4 7 0 3 2 5 4 5s3-2 3-3M10 9c0-3 4-3 4 0 0 2-1 2-2 3"/></svg></div>
       <h2>
         <span class="lang-es">DreamPitch</span>
         <span class="lang-en">DreamPitch</span>        <span class="lang-fr">DreamPitch</span>
@@ -471,7 +367,7 @@
     </section>
 
     <!-- DreamJazz -->
-    <section class="app">
+    <section class="app"><div class="app-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 15V5l14-3v11M5 15c-4-1-5 4-2 5s4-2 2-5ZM19 13c-4-1-5 4-2 5s4-2 2-5Z"/><path d="M5 9l14-3"/></svg></div>
       <h2>
         <span class="lang-es">DreamJazz</span>
         <span class="lang-en">DreamJazz</span>        <span class="lang-fr">DreamJazz</span>
@@ -504,7 +400,7 @@
       </a>
     </section>
  <!-- DreamShadows -->
-    <section class="app">
+    <section class="app"><div class="app-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 9c2-3 4-3 6 0s4 3 6 0 4-3 6 0M3 15c2-3 4-3 6 0s4 3 6 0 4-3 6 0"/></svg></div>
       <h2>
         <span class="lang-es">DreamShadows</span>
         <span class="lang-en">DreamShadows</span>        <span class="lang-fr">DreamShadows</span>
@@ -524,6 +420,7 @@
         <span class="lang-en">Open DreamShadows</span>        <span class="lang-fr">Ouvrir DreamShadows</span>
       </a>
     </section>
+  <footer><span class="lang-es">Explora más en </span><span class="lang-en">Explore more at </span><span class="lang-fr">Découvrez la suite sur </span><a href="https://www.rafaelgimeno.com/" target="_blank" rel="noopener">rafaelgimeno.com</a></footer>
   </div>
 
   <script>
