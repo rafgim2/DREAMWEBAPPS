@@ -41,7 +41,7 @@
   section.app a{align-self:flex-start;display:inline-flex;align-items:center;gap:10px;padding:9px 14px;min-height:42px;border-radius:99px;background:var(--gold);color:#152023;font-weight:700;font-size:13px;transition:background .2s,box-shadow .2s}
   section.app a:after{content:"\2197\FE0E";font-size:15px;font-family:Georgia,serif}
   section.app a:hover{background:var(--fg);box-shadow:0 4px 16px #d8b98b28}
-  .echo-actions{width:100%;display:flex;flex-wrap:wrap;gap:8px;align-items:flex-start}.echo-actions>a{min-height:42px;font-size:12px;padding:8px 12px}.echo-actions .echo-alt,.echo-legacy .echo-alt{background:transparent;color:var(--gold);border:1px solid var(--line);font-size:12px}.echo-actions .echo-alt:hover,.echo-legacy .echo-alt:hover{background:#d8b98b12;color:var(--fg)}.echo-legacy{margin-top:12px;width:100%;border-top:1px solid var(--line);padding-top:10px;font-size:12px;color:var(--muted)}.echo-legacy summary{cursor:pointer;color:var(--gold)}.echo-legacy p{margin:8px 0;font-size:12px;line-height:1.45}
+  .echo-actions{width:100%;display:flex;flex-wrap:wrap;gap:8px;align-items:flex-start}.echo-actions>a{min-height:42px;font-size:12px;padding:8px 12px}.echo-actions .echo-alt{background:transparent;color:var(--gold);border:1px solid var(--line);font-size:12px}.echo-actions .echo-alt:hover{background:#d8b98b12;color:var(--fg)}.echo-mode{width:100%;border-top:1px solid var(--line);padding:12px 0 0;margin-top:12px;min-width:0}.echo-mode h3{margin:0 0 4px;color:var(--gold);font-size:12px;font-weight:650;letter-spacing:.05em}.app .echo-mode p{font-size:12px;line-height:1.45;margin:0 0 10px}.app .echo-intro{flex:0;margin-bottom:0}
   footer{grid-column:1/-1;color:var(--muted);border-top:1px solid var(--line);padding:16px 0 0;text-align:center;font-size:12px}
   footer a{color:var(--gold)}
   @media(max-width:930px){.container{grid-template-columns:repeat(2,minmax(0,1fr));padding:26px 26px 35px}}
@@ -274,24 +274,29 @@
 
     <!-- DreamEcho -->
     <section class="app"><div class="app-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 9c5-5 8-5 12 0l6-3v12l-6-3c-4 5-7 5-12 0zM8 9v6M12 10v4"/></svg></div>
-      <h2>
-        <span class="lang-es">DreamEcho</span>
-        <span class="lang-en">DreamEcho</span>        <span class="lang-fr">DreamEcho</span>
-      </h2>
-      <p>
-        <span class="lang-es">Clases de piano a distancia con vídeo, audio y MIDI. El profesor crea una sala y el alumno se une con el mismo PIN; ambos seleccionan sus dispositivos MIDI para compartir la interpretación.</span>
-        <span class="lang-en">Remote piano lessons with video, audio and MIDI. The teacher creates a room and the pupil joins with the same PIN; both select their MIDI devices to share performances.</span>
-        <span class="lang-fr">Cours de piano à distance avec vidéo, audio et MIDI. Le professeur crée une salle et l’élève rejoint la même salle avec le PIN ; chacun sélectionne ses appareils MIDI pour partager les interprétations.</span>
-      </p>
-      <div class="echo-actions">
-        <a href="https://rafgim2.github.io/DreamEchoVIDEO/" target="_blank" rel="noopener"><span class="lang-es">Profesor · Crear sala</span><span class="lang-en">Teacher · Create room</span><span class="lang-fr">Professeur · Créer une salle</span></a>
-        <a href="https://rafgim2.github.io/DreamEchoVIDEO2/" target="_blank" rel="noopener"><span class="lang-es">Alumno · Unirse</span><span class="lang-en">Pupil · Join</span><span class="lang-fr">Élève · Rejoindre</span></a>
-        <a class="echo-alt" href="https://rafgim2.github.io/DreamEchoroom/" target="_blank" rel="noopener"><span class="lang-es">Sala compartida</span><span class="lang-en">Shared room</span><span class="lang-fr">Salle partagée</span></a>
+      <h2><span class="lang-es">DreamEcho</span><span class="lang-en">DreamEcho</span><span class="lang-fr">DreamEcho</span></h2>
+      <p class="echo-intro"><span class="lang-es">Comparte una interpretación a distancia, desde una clase de piano hasta un concierto en directo.</span><span class="lang-en">Share a performance remotely, from a piano lesson to a live concert.</span><span class="lang-fr">Partagez une interprétation à distance, du cours de piano au concert en direct.</span></p>
+      <div class="echo-mode">
+        <h3><span class="lang-es">Clases de piano</span><span class="lang-en">Piano lessons</span><span class="lang-fr">Cours de piano</span></h3>
+        <p><span class="lang-es">Profesor y alumno, vídeo, voz y MIDI en ambos sentidos.</span><span class="lang-en">Teacher and pupil, two-way video, voice and MIDI.</span><span class="lang-fr">Professeur et élève, vidéo, voix et MIDI bidirectionnels.</span></p>
+        <div class="echo-actions">
+          <a href="https://rafgim2.github.io/DreamEchoVIDEO/" target="_blank" rel="noopener"><span class="lang-es">Profesor</span><span class="lang-en">Teacher</span><span class="lang-fr">Professeur</span></a>
+          <a href="https://rafgim2.github.io/DreamEchoVIDEO2/" target="_blank" rel="noopener"><span class="lang-es">Alumno</span><span class="lang-en">Pupil</span><span class="lang-fr">Élève</span></a>
+        </div>
       </div>
-      <details class="echo-legacy"><summary><span class="lang-es">Versión de conciertos antigua</span><span class="lang-en">Legacy concert mode</span><span class="lang-fr">Ancien mode concert</span></summary>
-        <p><span class="lang-es">Oyente de retransmisiones anteriores; no es el receptor de Profesor.</span><span class="lang-en">Listener for earlier broadcasts; does not pair with Teacher.</span><span class="lang-fr">Auditeur des anciennes retransmissions ; ne se connecte pas au mode Professeur.</span></p>
-        <a class="echo-alt" href="https://rafgim2.github.io/DREAMECHOlistener/" target="_blank" rel="noopener"><span class="lang-es">Oyente (antiguo)</span><span class="lang-en">Listener (legacy)</span><span class="lang-fr">Auditeur (ancien)</span></a>
-      </details>
+      <div class="echo-mode">
+        <h3><span class="lang-es">Sala compartida</span><span class="lang-en">Shared room</span><span class="lang-fr">Salle partagée</span></h3>
+        <p><span class="lang-es">Dos músicos, una misma sala con PIN y los mismos controles.</span><span class="lang-en">Two musicians, one PIN-protected room and the same controls.</span><span class="lang-fr">Deux musiciens, une même salle avec PIN et les mêmes commandes.</span></p>
+        <div class="echo-actions"><a class="echo-alt" href="https://rafgim2.github.io/DreamEchoroom/" target="_blank" rel="noopener"><span class="lang-es">Entrar en sala</span><span class="lang-en">Enter room</span><span class="lang-fr">Entrer dans la salle</span></a></div>
+      </div>
+      <div class="echo-mode">
+        <h3><span class="lang-es">Conciertos en directo</span><span class="lang-en">Live concerts</span><span class="lang-fr">Concerts en direct</span></h3>
+        <p><span class="lang-es">Un pianista interpreta y el público escucha desde su propio piano digital o virtual.</span><span class="lang-en">One pianist performs and the audience listens through their own digital or virtual piano.</span><span class="lang-fr">Un pianiste joue et le public écoute sur son propre piano numérique ou virtuel.</span></p>
+        <div class="echo-actions">
+          <a href="https://rafgim2.github.io/DREAMECHOlistener/emitir.html" target="_blank" rel="noopener"><span class="lang-es">Emitir concierto</span><span class="lang-en">Broadcast</span><span class="lang-fr">Diffuser</span></a>
+          <a href="https://rafgim2.github.io/DREAMECHOlistener/" target="_blank" rel="noopener"><span class="lang-es">Escuchar concierto</span><span class="lang-en">Listen live</span><span class="lang-fr">Écouter</span></a>
+        </div>
+      </div>
     </section>
 
     <!-- DreamDynamics -->
